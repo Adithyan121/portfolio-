@@ -12,15 +12,15 @@ const Login = () => {
 
   const handleLogin = async (e) => {
     e.preventDefault();
-
+    
     if (!userId || !password) {
       setError("Please enter both User ID and Password");
       return;
     }
-
+    
     try {
       const response = await api.post("/login", { userId, password });
-
+      
       if (response.data.success) {
         localStorage.setItem("userId", userId); // Save userId for OTP verification
         navigate("/verify");
